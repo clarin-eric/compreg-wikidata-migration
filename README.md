@@ -18,17 +18,10 @@ cp docker/.env-template docker/.env
 
 # Optional: connect Postgres client for testing
 ./docker/pgclient.sh
-```
 
-Expected output similar to:
-```
-$ ./docker/pgclient.sh
-psql (15.11)
-Type "help" for help.
+# Generate the SQL...
+./csv-to-sql.sh test/test.csv > compregWikidataUpdate.sql
 
-compreg=# select count(*) from basedescription;
- count
--------
-  5361
-(1 row)
+# Or send the update SQL directly to the database:
+./csv-to-sql.sh test/test.csv | docker/pgclient.sh -T
 ```

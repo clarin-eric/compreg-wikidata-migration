@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+usage() {
+	echo "$0 <input.csv>"
+}
+
+### Script entrypoint ###
 main() {
 	if [[ "$#" -lt 1 ]]; then
 		usage "$@"
@@ -11,21 +16,39 @@ main() {
 		exit 1
 	fi
 	
+	sqlBefore
 	csvToSql "$1"
+	sqlAfter
 }
 
+sqlBefore() {
+	echo "BEGIN TRANSACTION;"
+}
+
+### Reading of CSV file ###
 csvToSql() {
 	OLDIFS=$IFS
 	IFS=","
-	while read oldUri newUri location
+	while read oldUri newUri
 	 do
-		echo -e "${oldUri} ---> ${newUri}"
+		writeUpdateStatement "${oldUri}" "${newUri}"
 	 done < $1
 	 IFS=$OLDIFS
 }
 
-usage() {
-	echo "$0 <input.csv>"
+### Produce SQL UPDATE statement for an URI set
+writeUpdateStatement() {
+	oldUri="${1}"
+	newUri="${2}"
+	# echo -e "${oldUri} ---> ${newUri}"
+	echo "UPDATE basedescription "\
+	"SET content = REPLACE(content, 'ConceptLink=\"${oldUri}\"', 'ConceptLink=\"${newUri}\"')" \
+	"WHERE content LIKE '%ConceptLink=\"${oldUri}\"%' AND is_deleted = false;"
 }
 
+sqlAfter() {
+	echo "COMMIT;"
+}
+
+# Call entrypoint
 main "$@"
