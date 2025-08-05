@@ -2,6 +2,11 @@
 
 ## Getting started
 ```bash
+
+cp docker/.env-template docker/.env
+
+# IMPORTANT: edit docker/.env and set a password for the database user
+
 # Start in foreground, quit (CTRL-C) once database has been initialized
 (cd docker && docker-compose up)
 

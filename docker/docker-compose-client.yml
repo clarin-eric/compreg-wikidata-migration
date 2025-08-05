@@ -1,14 +1,7 @@
 services:
   client:
     image: registry.gitlab.com/clarin-eric/docker-postgres-client:15.11_1.0.0
-    environment:
-        - "PGPASSFILE=/root/.pgpass"
-    entrypoint: bash
-    command: ["-c", "cp /pg/.pgpass ~/.pgpass && chmod 0600 ~/.pgpass && export PGPASSFILE=~/.pgpass && psql --host ${DB_HOST} --user ${DB_USERNAME}"]
-#    command: restore dump --host ${DB_HOST} --user ${DB_USERNAME} --database ${DB_NAME} --filename "/backups/${FILENAME}"
+    entrypoint: sh
+    command: ["-c", "cp /pg/.pgpass ~/.pgpass && chmod 0600 ~/.pgpass && psql --host ${DB_HOST} --user ${DB_USERNAME}"]
     volumes:
       - "${COMPREG_PG_PASS}:/pg/.pgpass:ro"
-#       - "${BACKUPS_DIR}:/backups"
-#     logging:
-#       driver: "json-file"
-
