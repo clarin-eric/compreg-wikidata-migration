@@ -1,0 +1,10 @@
+services:
+  restore:
+    image: registry.gitlab.com/clarin-eric/docker-postgres-client:15.11_1.0.0
+    command: restore dump --host ${DB_HOST} --user ${DB_USERNAME} --database ${DB_NAME} --filename "/backups/${FILENAME}"
+    volumes:
+      - "${COMPREG_BACKUP_RESTORE_PG_PASS}:/pg/.pgpass:ro"
+      - "${BACKUPS_DIR}:/backups"
+    logging:
+      driver: "json-file"
+
