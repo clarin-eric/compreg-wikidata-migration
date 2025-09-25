@@ -1,6 +1,8 @@
 # Component Registry CCR -> WikiData migration
 
 ## Getting started
+
+### Testing
 ```bash
 
 cp docker/.env-template docker/.env
@@ -24,4 +26,23 @@ cp docker/.env-template docker/.env
 
 # Or send the update SQL directly to the database:
 ./csv-to-sql.sh ccr-wikidata.csv | docker/pgclient.sh -T
+```
+
+### Applying on production
+
+```bash
+
+cp docker/.env-template docker/.env
+
+# IMPORTANT: edit docker/.env and set a password for the database user
+
+# Generate the SQL...
+./csv-to-sql.sh ccr-wikidata.csv > compregWikidataUpdate.sql
+
+# Make a database backup
+
+(cd /home/deploy && ./control.sh compreg backup)
+
+# Send the update SQL to the database:
+cat ccr-wikidata.csv | docker/pgclient.sh -T
 ```
