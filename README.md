@@ -44,5 +44,5 @@ cp docker/.env-template docker/.env
 (cd /home/deploy && ./control.sh compreg backup)
 
 # Send the update SQL to the database:
-cat ccr-wikidata.csv | docker/pgclient.sh -T
+cat compregWikidataUpdate.sql | docker/pgclient.sh -T
 ```
