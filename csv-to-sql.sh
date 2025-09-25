@@ -31,7 +31,9 @@ csvToSql() {
 	IFS=","
 	while read oldUri newUri
 	 do
-		writeUpdateStatement "${oldUri}" "${newUri}"
+	 	if [ "${oldUri}" != 'oldUri' ]; then
+			writeUpdateStatement "${oldUri}" "${newUri}"
+		fi
 	 done < $1
 	 IFS=$OLDIFS
 }

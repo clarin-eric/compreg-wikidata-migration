@@ -20,8 +20,8 @@ cp docker/.env-template docker/.env
 ./docker/pgclient.sh
 
 # Generate the SQL...
-./csv-to-sql.sh test/test.csv > compregWikidataUpdate.sql
+./csv-to-sql.sh ccr-wikidata.csv > compregWikidataUpdate.sql
 
 # Or send the update SQL directly to the database:
-./csv-to-sql.sh test/test.csv | docker/pgclient.sh -T
+./csv-to-sql.sh ccr-wikidata.csv | docker/pgclient.sh -T
 ```
