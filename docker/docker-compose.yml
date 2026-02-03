@@ -11,6 +11,10 @@ services:
       - "${DB_CREATE_SCRIPT:-./db/create-noop.sql}:/docker-entrypoint-initdb.d/${DB_CREATE_SCRIPT_NAME:-compreg-create.sql}"
     ports:
         - "5432:5432"
+    networks:
+      - network_compreg
 volumes:
   pg-data:
     external: false
+networks:
+  network_compreg:

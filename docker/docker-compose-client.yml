@@ -5,3 +5,5 @@ services:
     command: ["-c", "cp /pg/.pgpass ~/.pgpass && chmod 0600 ~/.pgpass && psql --host ${DB_HOST} --user ${DB_USERNAME}"]
     volumes:
       - "${COMPREG_PG_PASS}:/pg/.pgpass:ro"
+    networks:
+      - network_compreg
