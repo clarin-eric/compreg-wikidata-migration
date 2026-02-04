@@ -30,19 +30,18 @@ cp docker/.env-template docker/.env
 
 ### Applying on production
 
-```bash
+This uses the `pgclient.sh` script of the [compose_compreg](https://gitlab.com/CLARIN-ERIC/compose_compreg)
+project.
 
-cp docker/.env-template docker/.env
-
-# IMPORTANT: edit docker/.env and set a password for the database user
+```sh
 
 # Generate the SQL...
-./csv-to-sql.sh ccr-wikidata.csv > compregWikidataUpdate.sql
+./csv-to-sql.sh "${WORKDIR}/ccr-wikidata.csv" > "${WORKDIR}/compregWikidataUpdate.sql"
 
 # Make a database backup
 
 (cd /home/deploy && ./control.sh compreg backup)
 
 # Send the update SQL to the database:
-cat compregWikidataUpdate.sql | docker/pgclient.sh -T
+bash '/home/deploy/compreg/compose_compreg/clarin/pgclient.sh' -T < "${WORKDIR}/compregWikidataUpdate.sql"
 ```
